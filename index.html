@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Circle Arter</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at bottom, #0d1b2a, #000);
+      font-family: Arial, sans-serif;
+      color: yellow;
+    }
+
+    /* Bintang kelap-kelip */
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 1; }
+    }
+
+    /* Lingkaran teks */
+    .circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 500px;
+      height: 500px;
+      margin: -250px;
+      border-radius: 50%;
+      animation: rotate 40s linear infinite;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .circle span {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      text-align: center;
+      transform-origin: 50% 250px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    /* Meteor */
+    .meteor {
+      position: absolute;
+      width: 150px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      transform: rotate(45deg);
+      opacity: 0.7;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      from { top: -200px; left: 100%; }
+      to { top: 100%; left: -200px; }
+    }
+
+    /* Komet */
+    .comet {
+      position: absolute;
+      width: 200px;
+      height: 3px;
+      background: linear-gradient(90deg, cyan, transparent);
+      border-radius: 50%;
+      animation: cometMove 8s linear infinite;
+    }
+    @keyframes cometMove {
+      0% { top: -100px; left: 100%; opacity: 0; }
+      10% { opacity: 1; }
+      100% { top: 100%; left: -200px; opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Bintang random -->
+  <script>
+    for (let i = 0; i < 150; i++) {
+      let star = document.createElement("div");
+      star.className = "star";
+      star.style.top = Math.random() * window.innerHeight + "px";
+      star.style.left = Math.random() * window.innerWidth + "px";
+      star.style.animationDuration = (1 + Math.random() * 2) + "s";
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <!-- Circle dengan teks -->
+  <div class="circle" id="circle"></div>
+
+  <script>
+    const names = [
+      "hai dinar", "kuning", "syarah imut", "eca jembut",
+      "dwi bubub", "lianda", "sutra", "sla iup",
+      "davina", "gemaz", "zaber lucu", "nadila", "kakanad"
+    ];
+
+    const circle = document.getElementById("circle");
+    const angleStep = 360 / names.length;
+
+    names.forEach((name, i) => {
+      let span = document.createElement("span");
+      span.style.transform = `rotate(${i * angleStep}deg) translateY(-250px)`;
+      span.textContent = name;
+      circle.appendChild(span);
+    });
+  </script>
+
+  <!-- Meteor -->
+  <div class="meteor"></div>
+  <div class="meteor" style="animation-delay: 2s; top:50px;"></div>
+
+  <!-- Komet -->
+  <div class="comet"></div>
+</body>
+</html>
